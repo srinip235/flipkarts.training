@@ -37,7 +37,7 @@ pipeline {
     }
 		stage('start tomcat'){
 			steps {
-				sh 'startup.sh'
+				sh '/root/tomcat/apache-tomcat-10.1.62/bin/startup.sh'
 			}
 		}
 }
