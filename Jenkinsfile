@@ -1,5 +1,5 @@
 pipeline {
-    agent any
+    agent s1
 
     stages {
         stage('Clone-Repo') {
@@ -31,8 +31,12 @@ pipeline {
             }
         }
 	stage('Deployment') {
-	   steps {
-		sh 'scp target/flipkarts.war ubuntu@172.31.34.72:/root/tomcat/apache-tomcat-10.1.62/webapps'
+    steps {
+        sh '''
+        hostname
+        pwd
+        ls -lh target/flipkarts.war
+        '''
 	}
     }
 		stage('start tomcat'){
