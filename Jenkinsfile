@@ -32,12 +32,12 @@ pipeline {
         }
 	stage('Deployment') {
 	   steps {
-		sh 'scp target/flipkarts.war root@172.31.34.72:/root/tomcat/apache-tomcat-10.1.62/webapps'
+		sh 'scp target/flipkarts.war ubuntu@172.31.34.72:/root/tomcat/apache-tomcat-10.1.62/webapps'
 	}
     }
 		stage('start tomcat'){
 			steps {
-				sh 'ssh root@172.31.34.72 "/root/tomcat/apache-tomcat-10.1.62/bin/startup.sh"'
+				sh 'ssh ubuntu@172.31.34.72 "/root/tomcat/apache-tomcat-10.1.62/bin/startup.sh"'
 			}
 		}
 }
