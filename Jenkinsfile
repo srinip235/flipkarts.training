@@ -1,5 +1,5 @@
 pipeline {
-    agent s1
+    agent any
 
     stages {
         stage('Clone-Repo') {
